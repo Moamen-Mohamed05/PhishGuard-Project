@@ -1,0 +1,14 @@
+# Data files & archives
+data/raw/**/*.csv
+data/raw/**/*.zip
+data/raw/**/*.txt
+data/raw/**/*.json
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+data
+
