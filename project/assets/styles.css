@@ -1,0 +1,217 @@
+/* PhishGuard Cybersecurity SaaS Theme */
+
+:root {
+    --pg-bg: #070D19;
+    --pg-surface: #0F172A;
+    --pg-surface-elevated: #162238;
+    --pg-border: rgba(56, 189, 248, 0.18);
+    --pg-primary: #06B6D4;
+    --pg-blue: #3B82F6;
+    --pg-text: #F1F5F9;
+    --pg-muted: #94A3B8;
+    --pg-danger: #EF4444;
+    --pg-danger-bg: rgba(239, 68, 68, 0.12);
+    --pg-warning: #F59E0B;
+    --pg-warning-bg: rgba(245, 158, 11, 0.12);
+    --pg-safe: #10B981;
+    --pg-safe-bg: rgba(16, 185, 129, 0.12);
+}
+
+/* Global typography and layout spacing */
+.stApp {
+    background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.08), transparent 38%),
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.08), transparent 35%),
+                var(--pg-bg);
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1180px;
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background-color: #091122;
+    border-right: 1px solid var(--pg-border);
+}
+
+/* Header banner */
+.pg-hero {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(22, 34, 56, 0.92));
+    border: 1px solid var(--pg-border);
+    border-left: 4px solid var(--pg-primary);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.25rem;
+}
+
+.pg-hero-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--pg-text);
+    margin: 0 0 0.35rem 0;
+    letter-spacing: -0.02em;
+}
+
+.pg-hero-subtitle {
+    font-size: 0.98rem;
+    color: var(--pg-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Demo mode alert strip */
+.pg-demo-banner {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    margin-bottom: 1.25rem;
+    color: #FCD34D;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* Generic SaaS card */
+.pg-card {
+    background: var(--pg-surface);
+    border: 1px solid var(--pg-border);
+    border-radius: 12px;
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 1rem;
+}
+
+.pg-card-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pg-primary);
+    margin-bottom: 0.5rem;
+}
+
+/* KPI metric cards */
+.pg-kpi-card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.8));
+    border: 1px solid var(--pg-border);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    height: 100%;
+}
+
+.pg-kpi-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pg-muted);
+    margin-bottom: 0.45rem;
+}
+
+.pg-kpi-value {
+    font-size: 1.95rem;
+    font-weight: 700;
+    color: var(--pg-text);
+    line-height: 1.15;
+}
+
+.pg-kpi-sub {
+    font-size: 0.8rem;
+    color: var(--pg-muted);
+    margin-top: 0.35rem;
+}
+
+/* Prediction result cards */
+.pg-result-phishing {
+    background: var(--pg-danger-bg);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    border-left: 5px solid var(--pg-danger);
+    border-radius: 12px;
+    padding: 1.35rem 1.5rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.pg-result-legitimate {
+    background: var(--pg-safe-bg);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-left: 5px solid var(--pg-safe);
+    border-radius: 12px;
+    padding: 1.35rem 1.5rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.pg-status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.pg-badge-danger {
+    background: rgba(239, 68, 68, 0.2);
+    color: #FCA5A5;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+.pg-badge-safe {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6EE7B7;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.pg-badge-warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.pg-badge-info {
+    background: rgba(6, 182, 212, 0.16);
+    color: #67E8F9;
+    border: 1px solid rgba(6, 182, 212, 0.4);
+}
+
+/* URL risk panel */
+.pg-url-box {
+    background: var(--pg-surface-elevated);
+    border: 1px solid var(--pg-border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-top: 0.75rem;
+}
+
+/* Textarea and input refinements */
+.stTextArea textarea, .stTextInput input {
+    background-color: #0B1324 !important;
+    border: 1px solid rgba(56, 189, 248, 0.25) !important;
+    border-radius: 10px !important;
+    color: var(--pg-text) !important;
+}
+
+.stTextArea textarea:focus, .stTextInput input:focus {
+    border-color: var(--pg-primary) !important;
+    box-shadow: 0 0 0 1px var(--pg-primary) !important;
+}
+
+/* Primary button styling */
+div.stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, #0284C7, #06B6D4);
+    border: none;
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.55rem 1.2rem;
+}
+
+div.stButton > button[kind="primary"]:hover {
+    background: linear-gradient(90deg, #0369A1, #0891B2);
+}
