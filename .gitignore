@@ -11,4 +11,7 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 data
+outputs 
 
+
+notebooks/outputs/emails_clean.csv
