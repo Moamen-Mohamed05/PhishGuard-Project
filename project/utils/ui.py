@@ -50,13 +50,13 @@ def setup_page(page_title: str, page_icon: str = "🛡️") -> None:
                 "<span class='pg-status-badge pg-badge-warning'>DEMO MODE</span>",
                 unsafe_allow_html=True,
             )
-            st.caption("Using temporary heuristic rules — not the final LSTM Deep Learning model.")
+            st.caption("Using temporary heuristic rules — not the final Deep Learning models.")
         else:
             st.markdown(
-                "<span class='pg-status-badge pg-badge-info'>LSTM MODEL ACTIVE</span>",
+                "<span class='pg-status-badge pg-badge-info'>DL MODELS ACTIVE</span>",
                 unsafe_allow_html=True,
             )
-            st.caption("Running predictions with the trained LSTM model.")
+            st.caption(f"Running predictions with {status.get('mode_label', 'LSTM + BiLSTM models')}.")
 
         st.markdown("---")
         if db_ready:
@@ -91,7 +91,7 @@ def render_demo_banner() -> None:
             """
             <div class="pg-demo-banner">
                 <span>⚠️</span>
-                <span>DEMO MODE – NOT THE FINAL AI MODEL: Predictions currently use a temporary rule-based heuristic module until the trained LSTM model is integrated.</span>
+                <span>DEMO MODE – NOT THE FINAL AI MODEL: Predictions currently use a temporary rule-based heuristic module until the trained Deep Learning models are integrated.</span>
             </div>
             """,
             unsafe_allow_html=True,
@@ -121,31 +121,46 @@ def render_kpi_card(
 
 
 def render_prediction_result(result: dict) -> None:
-    """Render the Email Analyzer prediction result card."""
-    prediction = result.get("prediction", "Unknown")
+    """Render the Email Analyzer prediction result card for 3 classes (Legitimate, Spam, Phishing)."""
+    prediction = str(result.get("prediction", "Unknown"))
     confidence = float(result.get("confidence", 0.0))
     explanation = html.escape(str(result.get("explanation", "")))
     is_demo = bool(result.get("is_demo", True))
+    winner_model = html.escape(str(result.get("winner_model", "LSTM + BiLSTM")))
 
-    is_phishing = prediction == "Phishing"
-    card_class = "pg-result-phishing" if is_phishing else "pg-result-legitimate"
-    badge_class = "pg-badge-danger" if is_phishing else "pg-badge-safe"
-    status_icon = "🚨" if is_phishing else "✅"
-    status_headline = "Phishing Threat Detected" if is_phishing else "Likely Legitimate Email"
-    demo_badge = (
+    if prediction == "Phishing":
+        card_class = "pg-result-phishing"
+        card_inline_style = ""
+        badge_class = "pg-badge-danger"
+        status_icon = "🚨"
+        status_headline = "Phishing Threat Detected"
+    elif prediction == "Spam":
+        card_class = "pg-result-legitimate"
+        card_inline_style = "border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.08);"
+        badge_class = "pg-badge-warning"
+        status_icon = "⚠️"
+        status_headline = "Spam / Promotional Email Detected"
+    else:
+        card_class = "pg-result-legitimate"
+        card_inline_style = ""
+        badge_class = "pg-badge-safe"
+        status_icon = "✅"
+        status_headline = "Likely Legitimate Email"
+
+    model_badge = (
         "<span class='pg-status-badge pg-badge-warning' style='margin-left:0.5rem;'>"
         "DEMO MODE – NOT THE FINAL AI MODEL</span>"
         if is_demo
-        else "<span class='pg-status-badge pg-badge-info' style='margin-left:0.5rem;'>LSTM MODEL</span>"
+        else f"<span class='pg-status-badge pg-badge-info' style='margin-left:0.5rem;'>{winner_model} MODEL</span>"
     )
 
     st.markdown(
         f"""
-        <div class="{card_class}">
+        <div class="{card_class}" style="{card_inline_style}">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
                 <div>
                     <span class="pg-status-badge {badge_class}">{status_icon} {html.escape(prediction)}</span>
-                    {demo_badge}
+                    {model_badge}
                 </div>
                 <div style="font-size:1.35rem; font-weight:700; color:#F1F5F9;">
                     Confidence: {confidence:.1f}%

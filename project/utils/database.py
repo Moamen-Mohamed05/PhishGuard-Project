@@ -16,7 +16,7 @@ from typing import Iterator
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = PROJECT_ROOT / "database" / "phishguard.db"
 
-VALID_PREDICTIONS = {"Phishing", "Legitimate"}
+VALID_PREDICTIONS = {"Phishing", "Legitimate", "Spam"}
 
 
 class DatabaseError(Exception):
@@ -47,7 +47,7 @@ def init_db(db_path: Path = DB_PATH) -> None:
     create_table_sql = """
     CREATE TABLE IF NOT EXISTS predictions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        prediction TEXT NOT NULL CHECK (prediction IN ('Phishing', 'Legitimate')),
+        prediction TEXT NOT NULL CHECK (prediction IN ('Phishing', 'Legitimate', 'Spam')),
         confidence REAL NOT NULL CHECK (confidence >= 0.0 AND confidence <= 100.0),
         email_length INTEGER NOT NULL DEFAULT 0,
         url_risk TEXT NOT NULL DEFAULT 'Not Provided',
@@ -110,6 +110,7 @@ def get_summary_stats(db_path: Path = DB_PATH) -> dict:
         COUNT(*) AS total_count,
         COALESCE(SUM(CASE WHEN prediction = 'Phishing' THEN 1 ELSE 0 END), 0) AS phishing_count,
         COALESCE(SUM(CASE WHEN prediction = 'Legitimate' THEN 1 ELSE 0 END), 0) AS legitimate_count,
+        COALESCE(SUM(CASE WHEN prediction = 'Spam' THEN 1 ELSE 0 END), 0) AS spam_count,
         COALESCE(AVG(confidence), 0.0) AS avg_confidence
     FROM predictions;
     """
@@ -120,6 +121,7 @@ def get_summary_stats(db_path: Path = DB_PATH) -> dict:
         "total_count": int(row["total_count"]),
         "phishing_count": int(row["phishing_count"]),
         "legitimate_count": int(row["legitimate_count"]),
+        "spam_count": int(row["spam_count"]),
         "avg_confidence": round(float(row["avg_confidence"]), 2),
     }
 
