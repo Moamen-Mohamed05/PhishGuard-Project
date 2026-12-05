@@ -111,6 +111,48 @@ if analyze_clicked:
             st.markdown("### Analysis Result")
             render_prediction_result(prediction_result)
 
+            # Display side-by-side LSTM vs BiLSTM comparison
+            if prediction_result.get("lstm_result") and prediction_result.get("bilstm_result"):
+                st.markdown("#### Model Comparison: LSTM vs BiLSTM")
+                agreement_note = (
+                    "Both models agreed on the classification."
+                    if prediction_result.get("agreement")
+                    else "Models disagreed; decision selected based on confidence & security priority."
+                )
+                st.info(
+                    f"**Selected Best Model:** {prediction_result['winner_model']} "
+                    f"({prediction_result['prediction']} — {prediction_result['confidence']}%) · {agreement_note}"
+                )
+
+                col_lstm, col_bilstm = st.columns(2)
+                with col_lstm:
+                    r_lstm = prediction_result["lstm_result"]
+                    st.markdown("**1. Unidirectional LSTM**")
+                    st.metric(
+                        label="Prediction",
+                        value=r_lstm["prediction"],
+                        delta=f"{r_lstm['confidence']}% Confidence",
+                    )
+                    st.caption(
+                        f"Probabilities → Phishing: {r_lstm['probabilities']['Phishing']}% | "
+                        f"Spam: {r_lstm['probabilities']['Spam']}% | "
+                        f"Legitimate: {r_lstm['probabilities']['Legitimate']}%"
+                    )
+
+                with col_bilstm:
+                    r_bilstm = prediction_result["bilstm_result"]
+                    st.markdown("**2. Bidirectional LSTM (BiLSTM)**")
+                    st.metric(
+                        label="Prediction",
+                        value=r_bilstm["prediction"],
+                        delta=f"{r_bilstm['confidence']}% Confidence",
+                    )
+                    st.caption(
+                        f"Probabilities → Phishing: {r_bilstm['probabilities']['Phishing']}% | "
+                        f"Spam: {r_bilstm['probabilities']['Spam']}% | "
+                        f"Legitimate: {r_bilstm['probabilities']['Legitimate']}%"
+                    )
+
             if url_result is not None:
                 render_url_result(url_result)
 
