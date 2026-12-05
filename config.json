@@ -1,0 +1,39 @@
+{
+  "vocab_size": 50000,
+  "max_len": 560,
+  "padding": "post",
+  "truncating": "post",
+  "pad_id": 0,
+  "oov_id": 1,
+  "oov_token": "<OOV>",
+  "min_freq": 3,
+  "num_classes": 3,
+  "label_mapping": {
+    "0": "Legitimate",
+    "1": "Spam",
+    "2": "Phishing"
+  },
+  "class_weights": {
+    "0": 0.6147,
+    "1": 1.0142,
+    "2": 2.5818
+  },
+  "random_state": 42,
+  "split_sizes": {
+    "train": 64054,
+    "val": 13460,
+    "test": 13457
+  },
+  "split_ratio": "70/15/15 stratified",
+  "oov_rate_val_percent": 3.49,
+  "input_file": "emails_clean.csv",
+  "input_file_sha256_16": "1849ccb090dc5070",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.3.1",
+    "pandas": "2.3.1",
+    "scikit-learn": "1.8.0",
+    "tensorflow": "2.21.0",
+    "keras": "3.14.1"
+  }
+}

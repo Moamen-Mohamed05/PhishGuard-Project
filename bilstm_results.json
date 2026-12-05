@@ -1,0 +1,11 @@
+{
+    "BiLSTM": {
+        "accuracy": 0.8828862302147581,
+        "macro_precision": 0.8156466430247229,
+        "macro_recall": 0.8494401037413791,
+        "macro_f1": 0.8261010197263149,
+        "phishing_precision": 0.5918624161073825,
+        "phishing_recall": 0.808595988538682,
+        "phishing_f1": 0.6834584645192541
+    }
+}
