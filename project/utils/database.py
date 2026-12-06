@@ -43,7 +43,7 @@ def get_connection(db_path: Path = DB_PATH) -> Iterator[sqlite3.Connection]:
 
 
 def init_db(db_path: Path = DB_PATH) -> None:
-    """Create the predictions table if it does not already exist."""
+    """Create the predictions table or automatically migrate older 2-class schemas."""
     create_table_sql = """
     CREATE TABLE IF NOT EXISTS predictions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -60,7 +60,24 @@ def init_db(db_path: Path = DB_PATH) -> None:
     ON predictions (created_at);
     """
     with get_connection(db_path) as conn:
-        conn.execute(create_table_sql)
+        row = conn.execute(
+            "SELECT sql FROM sqlite_master WHERE type='table' AND name='predictions';"
+        ).fetchone()
+
+        if row is not None and "'Spam'" not in (row["sql"] or ""):
+            conn.execute("ALTER TABLE predictions RENAME TO predictions_old;")
+            conn.execute(create_table_sql)
+            conn.execute(
+                """
+                INSERT INTO predictions (id, prediction, confidence, email_length, url_risk, model_mode, created_at)
+                SELECT id, prediction, confidence, email_length, url_risk, model_mode, created_at
+                FROM predictions_old;
+                """
+            )
+            conn.execute("DROP TABLE predictions_old;")
+        else:
+            conn.execute(create_table_sql)
+
         conn.execute(create_index_sql)
 
 
